@@ -1,0 +1,5 @@
+Manifest-Version: 1.0
+Premain-Class: com.mcaibridge.McAiBridgeAgent
+Agent-Class: com.mcaibridge.McAiBridgeAgent
+Can-Redefine-Classes: true
+Can-Retransform-Classes: true
