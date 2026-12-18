@@ -1,18 +1,18 @@
-﻿$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Stop"
 
 $ProjectDir = $PSScriptRoot
 $JdkBin = "C:\Program Files\Java\jdk-17.0.1\bin"
 $Javac = Join-Path $JdkBin "javac.exe"
 $JarTool = Join-Path $JdkBin "jar.exe"
 
-$McRoot = "D:\mc\PCL全版本\.minecraft"
+$McRoot = $(if($env:MC_DIR){$env:MC_DIR}else{"$env:APPDATA\.minecraft"})
 $McInstance = Join-Path $McRoot "versions\1.20.4-Fabric_0.17.2 拍摄建筑服务器"
 $McIntermediary = Get-ChildItem -LiteralPath (Join-Path $McInstance ".fabric\remappedJars") -Recurse -Filter "client-intermediary.jar" -ErrorAction SilentlyContinue | Select-Object -Last 1 -ExpandProperty FullName
 $LoaderJar = Get-ChildItem -LiteralPath (Join-Path $McRoot "libraries\net\fabricmc\fabric-loader") -Recurse -Filter "fabric-loader-*.jar" | Sort-Object Name | Select-Object -Last 1 -ExpandProperty FullName
 $FabJars = Get-ChildItem -LiteralPath (Join-Path $McInstance ".fabric\processedMods") -Filter "fabric-*.jar" | ForEach-Object { $_.FullName }
 $ModsDir = Join-Path $McInstance "mods"
 $ModMenuJar = Get-ChildItem -LiteralPath $ModsDir -File | Where-Object { $_.Name -like "*modmenu*.jar" } | Select-Object -First 1 -ExpandProperty FullName
-$CnHubJar = "E:\cursorProject\mc-cn-hub\build\libs\mc-cn-hub-shell.jar"
+$CnHubJar = "$PSScriptRoot\..\mc-cn-hub\build\libs\mc-cn-hub-shell.jar"
 
 $LibRoot = Join-Path $McRoot "libraries"
 $CompileJars = @(
