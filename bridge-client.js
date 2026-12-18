@@ -7,7 +7,7 @@ const crypto = require('crypto');
 
 const DEFAULT_RUN_DIR =
   process.env.MC_RUN_DIR ||
-  'D:\\mc\\PCL全版本\\.minecraft\\versions\\1.20.4-Fabric_0.17.2 拍摄建筑服务器';
+  process.env.MC_GAME_DIR || './.minecraft';
 const HTTP_HOST = process.env.MC_BRIDGE_HOST || '127.0.0.1';
 const HTTP_PORT = parseInt(process.env.MC_BRIDGE_PORT || '18080', 10);
 const BRIDGE_URL = process.env.MC_BRIDGE_URL || '';
